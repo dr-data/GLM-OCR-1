@@ -108,13 +108,15 @@ def create_app(config_path: Optional[str] = None) -> FastAPI:
         # Check sandbox venv.
         sandbox_py = _sandbox_python(srv_type)
         if sandbox_py.exists():
-            # Verify the target module is importable inside the sandbox.
+            # Verify the package is installed via pip show (fast, avoids importing
+            # heavy ML libraries which can take 20+ seconds to import).
             module = meta.get("module", "")
-            if module:
+            pip_name = module.replace("_", "-") if module else ""
+            if pip_name:
                 try:
                     result = subprocess.run(
-                        [str(sandbox_py), "-c", f"import {module}"],
-                        capture_output=True, timeout=10,
+                        [str(sandbox_py), "-m", "pip", "show", pip_name],
+                        capture_output=True, timeout=15,
                     )
                     if result.returncode == 0:
                         return {"available": True, "path": str(sandbox_py)}

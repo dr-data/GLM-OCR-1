@@ -25,3 +25,5 @@ tui:
   output_dir: ./output
   convert_html_tables: true
   save_images: true
+  auto_process: true
+  show_ocr_settings: true

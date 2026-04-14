@@ -1729,7 +1729,7 @@
                         serverAvailability[type].available = true;
                         setServerUI(type, "stopped");
                     } else {
-                        var errMsg = data.error || ("exit code " + (data.return_code || "?"));
+                        var errMsg = data.error || ("exit code " + (data.return_code != null ? data.return_code : "?"));
                         showLog("\n\u2717 Installation failed (" + errMsg + ")");
                         setServerUI(type, "not-installed");
                     }
